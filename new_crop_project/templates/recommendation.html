@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation - AgroAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <i class="fas fa-times" id="closeMenu"></i>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('services') }}">Services</a></li>
+                    <li><a href="{{ url_for('news') }}">News</a></li>
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Crop Recommendation</h1>
+            <p>Get AI-powered suggestions for the best crops to grow</p>
+        </div>
+    </section>
+
+    <!-- Recommendation Form -->
+    <section class="recommendation-form">
+        <div class="container">
+            <div class="form-container">
+                <h2>Enter Your Farm Details</h2>
+                <p>Your location & weather will be fetched automatically.</p>
+                <form action="{{ url_for('recommendation') }}" method="POST">
+                    <div class="form-grid">
+                        <!-- Soil Inputs -->
+                        <div class="form-group">
+                            <label for="nitrogen">Nitrogen (N)</label>
+                            <input type="number" id="nitrogen" name="nitrogen" min="0" max="140" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phosphorus">Phosphorus (P)</label>
+                            <input type="number" id="phosphorus" name="phosphorus" min="5" max="145" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="potassium">Potassium (K)</label>
+                            <input type="number" id="potassium" name="potassium" min="5" max="205" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ph">pH Value</label>
+                            <input type="number" id="ph" name="ph" min="3.5" max="10" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="moisture">Soil Moisture (%)</label>
+                            <input type="number" id="moisture" name="moisture" min="0" max="100" step="0.01" required>
+                        </div>
+
+                        <!-- Auto-filled Weather Fields -->
+                        <div class="form-group">
+                            <label for="temperature">Temperature (°C)</label>
+                            <input type="number" id="temperature" name="temperature" step="0.01" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="rainfall">Rainfall (mm)</label>
+                            <input type="number" id="rainfall" name="rainfall" step="0.01" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="humidity">Humidity (%)</label>
+                            <input type="number" id="humidity" name="humidity" step="0.01" readonly>
+                        </div>
+
+                        <!-- Hidden Fields for Location -->
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+
+                        <!-- Other Info -->
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District</label>
+                            <input type="text" id="district" name="district" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="previouscrop">Previous Crop</label>
+                            <input type="text" id="previouscrop" name="previouscrop" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="markettrend">Market Trend</label>
+                            <select id="markettrend" name="markettrend" required>
+                                <option value="Stable">Stable</option>
+                                <option value="Rising">Rising</option>
+                                <option value="Falling">Falling</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Get Recommendation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    {% if prediction %}
+    <section class="results-section">
+        <div class="container">
+            <div class="results-container">
+                <h2>Recommended Crop</h2>
+                <div class="result-card">
+                    <h3>Crop: {{ prediction }}</h3>
+                </div>
+                <div class="result-actions">
+                    <a href="{{ url_for('recommendation') }}" class="btn btn-secondary">Try Again</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% elif message %}
+    <section class="results-section">
+        <div class="container">
+            <div class="results-container">
+                <h2>Prediction Error</h2>
+                <div class="result-card">
+                    <p>{{ message }}</p>
+                </div>
+                <div class="result-actions">
+                    <a href="{{ url_for('recommendation') }}" class="btn btn-secondary">Try Again</a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroAI</h3>
+                    <p>AI-powered crop recommendations for farmers.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@agroai.com</p>
+                    <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroAI – Smart Crop Advisor. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript: Auto-fetch location + weather -->
+    <script>
+        async function fetchWeather(lat, lon) {
+            try {
+                let response = await fetch(`/get_weather?lat=${lat}&lon=${lon}`);
+                let data = await response.json();
+
+                document.getElementById('temperature').value = data.temperature;
+                document.getElementById('humidity').value = data.humidity;
+                document.getElementById('rainfall').value = data.rainfall;
+            } catch (err) {
+                console.error("Weather fetch failed:", err);
+            }
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((position) => {
+                let lat = position.coords.latitude;
+                let lon = position.coords.longitude;
+
+                document.getElementById('latitude').value = lat;
+                document.getElementById('longitude').value = lon;
+
+                fetchWeather(lat, lon);
+            }, () => {
+                alert("Location access denied. Please allow location to auto-fill weather data.");
+            });
+        } else {
+            alert("Geolocation not supported by your browser.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AgroAI – Smart Crop Advisor</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='../static/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+                    <li><a href="{{ url_for('services') }}">Services</a></li>
+                    <li><a href="{{ url_for('news') }}">News</a></li>
+                    <li><a href="{{ url_for('crop') }}" class="active">About Crop</a></li>
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Welcome in Agro AI</h1>
+            <p>Developed by Team nextGen_Nexus</p>
+        </div>
+    </section>
+
+    <!-- About Content Section -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://media.licdn.com/dms/image/v2/D5612AQH-NWn7L1bUDA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1723381600143?e=2147483647&v=beta&t=YJ4IGLN7xG47RMF-pUF8c4p5fqYOnE9UQ4edcL7ePoc" alt="Web Image" width="600px" height="1000px ">
+
+                </div>
+                <div class="about-text">
+                    <h2>About Us</h2>
+                    <p>
+                        At Agro AI, we believe every field holds a story—of tradition, resilience, and untapped potential. Our platform listens to those stories, translating soil data, weather shifts, and market trends into clear, personalized crop advice. Powered by AI and designed with empathy, our mobile app helps farmers make informed decisions through voice, image, and chat—available in local languages and usable even offline. Agro AI is more than a tool; it’s a companion rooted in science and grown with purpose, helping farmers thrive and communities flourish.
+                    </p>
+
+                    <h2>Our Mission</h2>
+                    <p>Agro AI exists to make smart farming simple. We combine satellite data, AI, and machine learning to deliver real-time, personalized crop recommendations that farmers can trust. With a multilingual app that works offline and supports voice, image, and chat, we’re turning complex science into everyday guidance—helping farmers grow more, earn more, and farm sustainably.</p>
+                    
+                    <h2>Why It Matters</h2>
+                    <p>Farmers face challenges like unpredictable weather, soil degradation, and market volatility. Conventional advisory services often fall short due to language barriers and limited reach. Our AI-powered system delivers hyper-localized guidance in natural language, with visual tools to detect crop diseases and optimize farming practices.</p>
+                    
+                    <h2>The Technology Behind AgroAI</h2>
+                    <p>Using satellite data, IoT sensors, and weather forecasts, our system analyzes soil pH, moisture, and nutrient levels. It considers crop rotation history and market demand to recommend the most profitable and sustainable crops. Farmers receive yield forecasts, profit margins, and sustainability scores—all through a simple mobile app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>Benefits of Using AgroAI</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Increased Yield</h3>
+                    <p>Optimize crop selection to maximize your harvest potential.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Cost Efficiency</h3>
+                    <p>Reduce waste by planting crops suited to your conditions.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sustainability</h3>
+                    <p>Make environmentally conscious farming decisions.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Time Saving</h3>
+                    <p>Get instant recommendations without extensive research.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Transform Your Farming with AI</h2>
+            <p>Try our AI-powered recommendation tool today.</p>
+            <a href="http://localhost:8502" class="btn btn-secondary">Get Crop recommendation</a>
+            <a href="http://localhost:8501" class="btn btn-secondary">Get Fertilizer Advice</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer" id="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+        </div>
+
+        <div class="box">
+          <h3>extra links</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i>ask questions</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>terms of use</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>privacy policy</a>
+        </div>
+
+        <div class="box">
+          <h3>Helpful Resources</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+        </div>
+
+        <div class="box">
+          <h3>Stay Connected</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+        </div>
+      </div>
+
+      <div class="credit">
+        © Copyright – All Rights Reserved
+        <a href="" target="_blank"><span>Team AgroAI</span> </a>
+      </div>
+    </section>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/translate-api.js') }}"></script>
+</body>
+</html>

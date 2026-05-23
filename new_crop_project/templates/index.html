@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <link rel="chatbotstyle" href="chatbotstyle.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAI – Smart Crop Advisor</title>
+    <!-- Use Flask url_for to serve static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+     
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="{{ url_for('home') }}" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" data-i18n="nav_about">About</a></li>
+                    <li><a href="{{ url_for('services') }}" data-i18n="nav_services">Services</a></li>
+                    <li><a href="{{ url_for('news') }}" data-i18n="nav_news">News</a></li>
+                    <li><a href="{{ url_for('crop') }}" class="active">About Crop</a></li>
+                    
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">AgroAI – Smart Crop Advisor</h1>
+                <p data-i18n="hero_subtitle">AI-powered crop recommendations for farmers</p>
+                <p>
+                    This project delivers an AI-powered mobile platform that provides farmers with hyper-localized, real-time crop recommendations. By integrating satellite data, weather forecasts, and market trends, our system goes beyond simple suggestions. It forecasts yield, profit margins, and sustainability scores, offering a holistic decision-support tool. Designed for inclusivity, it features a multilingual, offline-capable interface with voice and chat functionality, empowering farmers to enhance their income, optimize resources, and practice sustainable agriculture through data-driven insights.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 data-i18n="how_helps">How AgroAI Helps You</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Crop Recommendation</h3>
+                    <p>Get AI-powered suggestions for the best crops to grow based on your soil conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <h3>Weather Updates</h3>
+                    <p id="weatherInfo">Fetching real-time weather...</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Fertilizer Advice</h3>
+                    <p>Receive personalized fertilizer recommendations for optimal crop growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="photo-gallery">
+        <div class="container">
+            <h2>Smart Farming in Action</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://thumbs.dreamstime.com/b/indian-farmer-13742580.jpg" alt="Farm Landscape" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>Modern Farming Landscape</h3>
+                        <p>Today's farming merges satellite data with soil sensors to cultivate higher yields sustainably, fostering a harmony between technology and nature.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.trenpa.in/cdn/shop/articles/artificial-intelligance-agriculture.webp?v=1735886109&width=1100" alt="Smart Farming Technology" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>AI-Powered Agriculture</h3>
+                        <p>AI turns field data into actionable intelligence, predicting yields and prescribing precise actions for every crop. It's the transformation of farming from guesswork to data-driven science.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://d3hid44mqnfbhw.cloudfront.net/precisagms/wp-content/uploads/2024/06/istock_smart-farming.jpg" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>IoT & Sensor-Based Farming</h3>
+                        <p>Soil Sensors will Measure moisture, pH, temperature, and nutrient levelsand Weather Sensors will keep Track rainfall, humidity, wind, and temperature<p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.parvalux.com/app/uploads/2022/11/Robots_Motors_in_Agriculture.jpg" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>Automated Machinery & Robotics</h3>
+                        <p>Autonomous Tractors and Harvesters are Performing plowing, planting, or harvesting without human intervention. Weeding Robots Detect and remove weeds precisely.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://media.licdn.com/dms/image/v2/D5612AQEZCwK4HFWitg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1695671270566?e=2147483647&v=beta&t=HJvt8_syby5QjQE_I5anOvR7j-qSz9DpTUwGhgBMcag" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>Crop Monitoring & Disease Detection</h3>
+                        <p>Satellite Imagery & Drones Detect crop stress, disease, or pest infestations early.AI & Machine Learning Models Predict diseases from leaf images.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://assets.superblog.ai/site_cuid_ckox4ijdo002kl8lhfwqnhwrm/images/webp-1630414429766-compressed.jpg" class="gallery-image">
+                    <div class="gallery-caption">
+                        <h3>Supply Chain & Market Integration</h3>
+                        <p>Blockchain & IoT Track produce from farm to consumer.Smart Logistics Optimize storage, transport, and reduce spoilage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Transform Your Farming with AI</h2>
+            <p>Try our AI-powered recommendation tool today.</p>
+            <a href="http://localhost:8502" class="btn btn-secondary">Get Crop recommendation</a>
+            <a href="http://localhost:8501" class="btn btn-secondary">Get Fertilizer Advice</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+     
+    
+    <section class="footer" id="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+        </div>
+
+        <div class="box">
+          <h3>extra links</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i>ask questions</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>terms of use</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>privacy policy</a>
+        </div>
+
+        <div class="box">
+          <h3>Helpful Resources</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+        </div>
+
+        <div class="box">
+          <h3>Stay Connected</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+        </div>
+      </div>
+
+      <div class="credit">
+        © Copyright – All Rights Reserved
+        <a href="" target="_blank"><span>Team AgroAI</span> </a>
+      </div>
+    </section>
+
+    <!-- Flask serving JS files -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/translate-api.js') }}"></script>
+
+    <!-- Location + Weather Fetch Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const weatherInfo = document.getElementById("weatherInfo");
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(success, error);
+            } else {
+                weatherInfo.textContent = "Geolocation is not supported by this browser.";
+            }
+
+            function success(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                const apiKey = "368f7a70bd602ec38b65054c97e420b3";  // Replace with your OpenWeather API key
+                const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        const temp = data.main.temp;
+                        const humidity = data.main.humidity;
+                        const condition = data.weather[0].description;
+
+                        weatherInfo.textContent = `🌡️ ${temp}°C | 💧 ${humidity}% | ${condition}`;
+                    })
+                    .catch(() => {
+                        weatherInfo.textContent = "Unable to fetch weather data.";
+                    });
+            }
+
+            function error() {
+                weatherInfo.textContent = "Location access denied. Unable to fetch weather.";
+            }
+        });
+    </script>
+    <head>
+  ...
+  <!-- Chatbot CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+</head>
+    <!-- Existing code above ... -->
+
+    <!-- Chatbot Integration -->
+    <!-- Floating Chat Bubble -->
+    <div id="chat-bubble">💬</div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="flex flex-col">
+      <div id="chat-header">
+        🤖 AgroBot
+        <select id="language-select">
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="bn">BN</option>
+        </select>
+      </div>
+      <div id="chat-box"></div>
+      <div id="chat-input-container">
+        <input type="text" id="chat-input" placeholder="Type or speak a message..." />
+        <button id="mic-btn">🎤</button>
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+
+    <!-- Chatbot Styles -->
+    <style>
+      #chat-bubble {
+        position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px;
+        background-color: #22c55e; border-radius: 50%; display: flex;
+        align-items: center; justify-content: center; cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000;
+      }
+      #chat-window {
+        position: fixed; bottom: 90px; right: 20px; width: 350px; max-height: 500px;
+        background-color: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        display: none; flex-direction: column; overflow: hidden; z-index: 1000;
+      }
+      #chat-header {
+        background-color: #22c55e; color: white; padding: 10px; font-weight: bold;
+        text-align: center; display: flex; justify-content: space-between; align-items: center;
+      }
+      #chat-box {
+        flex: 1; padding: 10px; overflow-y: auto; background-color: #f1f5f9;
+      }
+      #chat-input-container {
+        display: flex; align-items: center; padding: 10px; border-top: 1px solid #ddd; gap: 6px;
+      }
+      #chat-input {
+        flex: 1; padding: 8px; border-radius: 12px; border: 1px solid #ccc;
+      }
+      #send-btn, #mic-btn {
+        background-color: #22c55e; color: white; padding: 8px 14px;
+        border-radius: 12px; cursor: pointer; flex-shrink: 0;
+      }
+      #language-select {
+        background-color: #22c55e; padding: 4px; border-radius: 8px; border: none; font-weight: bold;
+      }
+    </style>
+
+    <!-- Chatbot Script -->
+    <script>
+      const bubble = document.getElementById("chat-bubble");
+      const chatWindow = document.getElementById("chat-window");
+      const chatBox = document.getElementById("chat-box");
+      const chatInput = document.getElementById("chat-input");
+      const sendBtn = document.getElementById("send-btn");
+      const micBtn = document.getElementById("mic-btn");
+      const languageSelect = document.getElementById("language-select");
+
+      // Toggle chat window
+      bubble.addEventListener("click", () => {
+        chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+      });
+
+      // Speak function
+      function speak(text, lang = "en") {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang === "hi" ? "hi-IN" : lang === "bn" ? "bn-IN" : "en-US";
+        speechSynthesis.speak(utterance);
+      }
+
+      // Send message
+      async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        chatBox.innerHTML += `<div class='text-right mb-2'><b>You:</b> ${message}</div>`;
+        chatInput.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+          const response = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message, language: languageSelect.value })
+          });
+          const data = await response.json();
+          chatBox.innerHTML += `<div class='text-left mb-2'><b>AgroBot:</b> ${data.reply}</div>`;
+          chatBox.scrollTop = chatBox.scrollHeight;
+
+          speak(data.reply, languageSelect.value);
+        } catch (err) {
+          chatBox.innerHTML += `<div class='text-left text-red-500'>⚠️ Error connecting to server.</div>`;
+        }
+      }
+
+      sendBtn.addEventListener("click", sendMessage);
+      chatInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendMessage(); });
+
+      // Voice Recognition
+      micBtn.addEventListener("click", () => {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = languageSelect.value === "hi" ? "hi-IN" : languageSelect.value === "bn" ? "bn-IN" : "en-US";
+        recognition.start();
+
+        recognition.onresult = (event) => {
+          const speechText = event.results[0][0].transcript;
+          chatInput.value = speechText;
+          sendMessage();
+        };
+      });
+    </script>
+  </body>
+</html>
+
+  
+</body>
+</html>
+

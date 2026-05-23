@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAI – Smart Crop Advisor</title>
+    <!-- CSS and Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Bubble chat styles */
+        #chat-bubble {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          width: 60px;
+          height: 60px;
+          background-color: #22c55e;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+          z-index: 1000;
+          font-size: 28px;
+        }
+        #chat-window {
+          position: fixed;
+          bottom: 90px;
+          right: 20px;
+          width: 320px;
+          max-height: 450px;
+          background-color: white;
+          border-radius: 16px;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+          display: none;
+          flex-direction: column;
+          overflow: hidden;
+          z-index: 1000;
+        }
+        #chat-header {
+          background-color: #22c55e;
+          color: white;
+          padding: 10px;
+          font-weight: bold;
+          text-align: center;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        #chat-box {
+          flex: 1;
+          padding: 10px;
+          overflow-y: auto;
+          background-color: #f1f5f9;
+        }
+        #chat-input-container {
+          display: flex;
+          padding: 10px;
+          border-top: 1px solid #ddd;
+        }
+        #chat-input {
+          flex: 1;
+          padding: 8px;
+          border-radius: 12px;
+          border: 1px solid #ccc;
+        }
+        #send-btn {
+          background-color: #22c55e;
+          color: white;
+          padding: 8px 12px;
+          margin-left: 8px;
+          border-radius: 12px;
+          cursor: pointer;
+        }
+        #language-select {
+          background-color:#22c55e;
+          padding: 4px;
+          border-radius: 8px;
+          border: none;
+          font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="{{ url_for('home') }}" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" data-i18n="nav_about">About</a></li>
+                    <li><a href="{{ url_for('services') }}" data-i18n="nav_services">Services</a></li>
+                    <li><a href="{{ url_for('news') }}" data-i18n="nav_news">News</a></li>
+                    <li><a href="{{ url_for('crop') }}" class="active">About Crop</a></li>
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">AgroAI – Smart Crop Advisor</h1>
+                <p data-i18n="hero_subtitle">AI-powered crop recommendations for farmers</p>
+                <p>
+                    This project delivers an AI-powered mobile platform that provides farmers with hyper-localized, real-time crop recommendations...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 data-i18n="how_helps">How AgroAI Helps You</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Crop Recommendation</h3>
+                    <p>Get AI-powered suggestions for the best crops to grow based on your soil conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <h3>Weather Updates</h3>
+                    <p id="weatherInfo">Fetching real-time weather...</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Fertilizer Advice</h3>
+                    <p>Receive personalized fertilizer recommendations for optimal crop growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="photo-gallery">
+        <div class="container">
+            <h2>Smart Farming in Action</h2>
+            <div class="gallery-grid">
+                <!-- Your gallery items (unchanged) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Transform Your Farming with AI</h2>
+            <p>Try our AI-powered recommendation tool today.</p>
+            <a href="http://localhost:8502" class="btn btn-secondary">Get Crop recommendation</a>
+            <a href="http://localhost:8501" class="btn btn-secondary">Get Fertilizer Advice</a>
+        </div>
+        <a href="{{ url_for('chatbot') }}">chatbot</a>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer" id="footer">
+        <div class="box-container">
+            <div class="box"><h3>quick links</h3> ...</div>
+            <div class="box"><h3>extra links</h3> ...</div>
+            <div class="box"><h3>Helpful Resources</h3> ...</div>
+            <div class="box"><h3>Stay Connected</h3> ...</div>
+        </div>
+        <div class="credit">© Copyright – All Rights Reserved <span>Team AgroAI</span></div>
+    </section>
+
+    <!-- Floating Chatbot -->
+    <div id="chat-bubble">💬</div>
+    <div id="chat-window" class="flex flex-col">
+        <div id="chat-header">
+          🤖 AgroBot
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+            <option value="bn">BN</option>
+          </select>
+        </div>
+        <div id="chat-box"></div>
+        <div id="chat-input-container">
+          <input type="text" id="chat-input" placeholder="Type a message..." />
+          <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <!-- Chatbot + Voice Script -->
+    <script>
+      const bubble = document.getElementById("chat-bubble");
+      const chatWindow = document.getElementById("chat-window");
+      const chatBox = document.getElementById("chat-box");
+      const chatInput = document.getElementById("chat-input");
+      const sendBtn = document.getElementById("send-btn");
+      const languageSelect = document.getElementById("language-select");
+
+      const micBtn = document.createElement("button");
+      micBtn.innerHTML = "🎤";
+      micBtn.style.marginLeft = "5px";
+      micBtn.style.background = "#22c55e";
+      micBtn.style.color = "white";
+      micBtn.style.borderRadius = "12px";
+      micBtn.style.padding = "8px";
+      micBtn.style.cursor = "pointer";
+      document.getElementById("chat-input-container").appendChild(micBtn);
+
+      bubble.addEventListener("click", () => {
+        chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+      });
+
+      async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        chatBox.innerHTML += `<div class='text-right mb-2'><b>You:</b> ${message}</div>`;
+        chatInput.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+          const response = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ 
+              message, 
+              language: languageSelect.value 
+            })
+          });
+          const data = await response.json();
+          const reply = data.reply;
+
+          chatBox.innerHTML += `<div class='text-left mb-2'><b>AgriBot:</b> ${reply}</div>`;
+          chatBox.scrollTop = chatBox.scrollHeight;
+
+          speakText(reply, languageSelect.value);
+
+        } catch (err) {
+          chatBox.innerHTML += `<div class='text-left text-red-500'>⚠️ Error connecting to server.</div>`;
+        }
+      }
+
+      sendBtn.addEventListener("click", sendMessage);
+      chatInput.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") sendMessage();
+      });
+
+      micBtn.addEventListener("click", () => {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = getSpeechLang(languageSelect.value);
+        recognition.start();
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = transcript;
+        };
+
+        recognition.onerror = () => {
+          alert("Voice recognition failed. Try again.");
+        };
+      });
+
+      function speakText(text, lang) {
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = getSpeechLang(lang);
+        speech.rate = 1;
+        window.speechSynthesis.speak(speech);
+      }
+
+      function getSpeechLang(code) {
+        switch(code) {
+          case "hi": return "hi-IN";
+          case "bn": return "bn-IN";
+          default: return "en-US";
+        }
+      }
+    </script>
+</body>
+</html>

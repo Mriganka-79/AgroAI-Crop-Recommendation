@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroBot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #chat-bubble {
+      position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px;
+      background-color: #22c55e; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000;
+    }
+    #chat-window {
+      position: fixed; bottom: 90px; right: 20px; width: 350px; max-height: 500px;
+      background-color: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      display: none; flex-direction: column; overflow: hidden; z-index: 1000;
+    }
+    #chat-header {
+      background-color: #22c55e; color: white; padding: 10px; font-weight: bold;
+      text-align: center; display: flex; justify-content: space-between; align-items: center;
+    }
+    #chat-box {
+      flex: 1; padding: 10px; overflow-y: auto; background-color: #f1f5f9;
+    }
+    #chat-input-container {
+      display: flex; align-items: center; padding: 10px; border-top: 1px solid #ddd; gap: 6px;
+    }
+    #chat-input {
+      flex: 1; padding: 8px; border-radius: 12px; border: 1px solid #ccc;
+    }
+    #send-btn, #mic-btn {
+      background-color: #22c55e; color: white; padding: 8px 14px;
+      border-radius: 12px; cursor: pointer; flex-shrink: 0;
+    }
+    #language-select {
+      background-color: #22c55e; padding: 4px; border-radius: 8px; border: none; font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Floating Chat Bubble -->
+  <div id="chat-bubble">💬</div>
+
+  <!-- Chat Window -->
+  <div id="chat-window" class="flex flex-col">
+    <div id="chat-header">
+      🤖 AgroBot
+      <select id="language-select">
+        <option value="en">EN</option>
+        <option value="hi">HI</option>
+        <option value="bn">BN</option>
+      </select>
+    </div>
+    <div id="chat-box"></div>
+    <div id="chat-input-container">
+      <input type="text" id="chat-input" placeholder="Type or speak a message..." />
+      <button id="mic-btn">🎤</button>
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const bubble = document.getElementById("chat-bubble");
+    const chatWindow = document.getElementById("chat-window");
+    const chatBox = document.getElementById("chat-box");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const micBtn = document.getElementById("mic-btn");
+    const languageSelect = document.getElementById("language-select");
+
+    // Toggle chat window
+    bubble.addEventListener("click", () => {
+      chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Speak function
+    function speak(text, lang = "en") {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang === "hi" ? "hi-IN" : lang === "bn" ? "bn-IN" : "en-US";
+      speechSynthesis.speak(utterance);
+    }
+
+    // Send message
+    async function sendMessage() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      chatBox.innerHTML += `<div class='text-right mb-2'><b>You:</b> ${message}</div>`;
+      chatInput.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, language: languageSelect.value })
+        });
+        const data = await response.json();
+        chatBox.innerHTML += `<div class='text-left mb-2'><b>AgroBot:</b> ${data.reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        speak(data.reply, languageSelect.value);
+      } catch (err) {
+        chatBox.innerHTML += `<div class='text-left text-red-500'>⚠️ Error connecting to server.</div>`;
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendMessage(); });
+
+    // Voice Recognition
+    micBtn.addEventListener("click", () => {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = languageSelect.value === "hi" ? "hi-IN" : languageSelect.value === "bn" ? "bn-IN" : "en-US";
+      recognition.start();
+
+      recognition.onresult = (event) => {
+        const speechText = event.results[0][0].transcript;
+        chatInput.value = speechText;
+        sendMessage();
+      };
+    });
+  </script>
+</body>
+</html>

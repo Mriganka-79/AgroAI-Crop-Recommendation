@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Information - AgroAI</title>
+    <!-- Use Flask url_for to serve static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('services') }}">Services</a></li>
+                    <li><a href="{{ url_for('news') }}">News</a></li>
+                    <li><a href="{{ url_for('crop') }}" class="active">About Crop</a></li>
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+     <section class="page-header">
+        <div class="container">
+            <h1>Crop Information</h1>
+            <p>Select a crop from the dropdown menu to learn more about its cultivation, lifespan, common diseases, and other important information.</p>
+        </div>
+    </section>
+    <!-- Crop Information Section -->
+    <section class="crop-section">
+        <div class="container">
+            <div class="crop-container">
+                <div class="crop-selector">
+                    <select id="cropSelect">
+                        <option value="" selected disabled>Select a crop</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="maize">Maize</option>
+                        <option value="sugarcane">Sugarcane</option>
+                        <option value="cotton">Cotton</option>
+                    </select>
+                </div>
+
+                <div id="cropInfoContainer">
+                    <!-- Default message -->
+                    <div id="defaultMessage">
+                        <p>Please select a crop from the dropdown above to view detailed information.</p>
+                    </div>
+
+                    <!-- Wheat Information -->
+                    <div id="wheat" class="crop-info">
+                        <div class="crop-header">
+                            <i class="fas fa-seedling crop-icon"></i>
+                            <h3>Wheat</h3>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Cultivation Process and Time</h4>
+                            <p>Duration: 120-140 days (4-5 months).</p>
+                            <p> 1. Land Preparation: Field is ploughed with a tractor-drawn cultivator. 2-3 ploughings followed by planking to level the field.</p>
+                            <p>2. Sowing: Mid-October to Mid-November (Timing is critical). Methods: Broadcasting or Drilling.</p>
+                            <p>3. Irrigation: Requires 4-6 irrigations. Critical stages: CRI (Crown Root Initiation - 21 DAS), Tillering, Jointing, Flowering, Milk stage.</p>
+                            <p>4. Fertilizer: NPK application as per soil test. Nitrogen is split-applied.</p>
+                            <p>5. Harvesting: End of March to April. When leaves turn yellow and grains harden. Done by combined harvesters or manually.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Lifespan</h4>
+                            <p>Annual plant. Completes its life cycle in a single season (from seed to harvest.)</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Common Diseases</h4>
+                            <p>1. Rusts (Brown, Yellow, Black): Orange-brown pustules on leaves and stems.</p>
+                            <p>2. Karnal Bunt: Partial bunting of grains with a foul, fishy smell.</p>
+                            <p>3. Powdery Mildew: White powdery growth on leaves and shoots.</p>
+                            <p>4. Loose Smut: The entire earhead converts into a black powdery mass.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Related Pesticides</h4>
+                            <p>Fungicides:</p>
+                            <p>- Rusts: Propiconazole, Tebuconazole, Azoxystrobin.</p>
+                            <p>- Karnal Bunt: Propiconazole, Carbendazim (as seed treatment).</p>
+                            <p>- Powdery Mildew: Sulfur dust, Dinocap.</p>
+                            <p>Seed Treatment is crucial: Use Thiram, Carbendazim, or Tricyclazole</p>
+                        </div>
+                    </div>
+
+                    <!-- Rice Information -->
+                    <div id="rice" class="crop-info">
+                        <div class="crop-header">
+                            <i class="fas fa-seedling crop-icon"></i>
+                            <h3>Rice</h3>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Cultivation Process and Time</h4>
+                            <p>Duration: 110-150 days (3.5-5 months), varies by variety.</p>
+                            <p>1. Land Preparation: Puddling (creating a soft, muddy, saturated field) is done to reduce water percolation and control weeds.</p>
+                            <p>2. Nursery & Transplanting: Seeds are first sown in a small nursery bed. 25-30 day old seedlings are uprooted and transplanted into the main puddled field. (Direct seeding is also practiced in some areas).</p>
+                            <p>3. Irrigation: Requires continuous standing water (5-10 cm) until the dough stage. Then the field is drained for harvesting.</p>
+                            <p>4. Fertilizer: High nitrogen requirement. Split applications are common.</p>
+                            <p>5. Harvesting: When 80-85% of the panicles turn straw-colored. Cut, stacked, threshed.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Lifespan</h4>
+                            <p>Annual plant. Completes its life cycle in a single season.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Common Diseases</h4>
+                            <p>1. Blast (Node, Neck, Leaf): Diamond-shaped spots with gray center and brown margin; neck infection causes "neck blast".</p>
+                            <p>2. Bacterial Leaf Blight (BLB): Water-soaked lesions that turn yellow and then white.</p>
+                            <p>3. Sheath Blight: Oval or irregular grayish lesions on the sheath.</p>
+                            <p>4. False Smut: Orange or greenish smut balls in place of grains.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Related Pesticides</h4>
+                            <p>Fungicides/Bactericides:</p>
+                            <p>- Blast: Tricyclazole, Isoprothiolane, Carbendazim.</p>
+                            <p>- BLB: Streptocycline (Bactericide) + Copper Oxychloride.</p>
+                            <p>- Sheath Blight: Validamycin, Hexaconazole.</p>
+                            <p>Seed Treatment: Carbendazim, Thiram.</p>
+                        </div>
+                    </div>
+
+                    <!-- Maize Information -->
+                    <div id="maize" class="crop-info">
+                        <div class="crop-header">
+                            <i class="fas fa-seedling crop-icon"></i>
+                            <h3>Maize (Corn)</h3>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Cultivation Process and Time</h4>
+                            <p>Duration: 90-110 days (3-3.5 months).</p>
+                            <p>1. Land Preparation: 2-3 ploughings to achieve a fine tilth.</p>
+                            <p>2. Sowing: Kharif (June-July), Rabi (Oct-Nov). Sown in rows using seed drills to ensure proper spacing.</p>
+                            <p>3. Irrigation: Critical stages: Knee-high, tasseling, silking, and grain filling. Requires less water than rice.</p>
+                            <p>4. Fertilizer: Responds well to nitrogen and zinc.</p>
+                            <p>5. Harvesting: When the cobs dry out and husks turn yellow. Harvested manually or with combines.</p>
+                        </div>
+                        
+                        
+                        <div class="crop-details">
+                            <h4>Common Diseases</h4>
+                            <p>1. Turcicum Leaf Blight: Long, elliptical, grayish lesions on leaves.</p>
+                            <p>2. Maydis Leaf Blight: Lesions limited by veins, giving a rectangular appearance.</p>
+                            <p>3. Post Flowering Stalk Rot: Wilting and drying of plants prematurely.</p>
+                            <p>4. Common Rust: Small, circular, reddish-brown pustules.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Related Disease</h4>
+                            <p> Fungicides:</p>
+                            <p>- Leaf Blights: Mancozeb, Propiconazole, Azoxystrobin (as foliar spray).</p>
+                            <p>- Stalk Rot: Seed treatment with Captan or Thiram.</p>
+                            <p>Note: Disease-resistant hybrids are the most effective control.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sugarcane Information -->
+                    <div id="sugarcane" class="crop-info">
+                        <div class="crop-header">
+                            <i class="fas fa-seedling crop-icon"></i>
+                            <h3>Sugarcane</h3>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Cultivation Process and Time</h4>
+                            <p>Duration: 12-18 months (for plant crop). Ratoon crop: 10-12 months.</p>
+                            <p>1. Land Preparation: Deep ploughing is essential due to its long root system.</p>
+                            <p>2. Planting: Using sets (sections of cane with buds). Planted in furrows.</p>
+                            <p>3. Irrigation: Requires frequent irrigation due to its long growth cycle, especially during tillering and grand growth phase.</p>
+                            <p>4. Fertilizer: Heavy feeder, requires large amounts of nitrogen and potassium.</p>
+                            <p>5. Harvesting: Manual or mechanical. The field is often burnt before manual harvesting to remove leaves and snakes.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Lifespan</h4>
+                            <p>Perennial plant but cultivated as an annual. After harvesting the "plant crop", the roots are left to produce a "ratoon crop" for 2-3 seasons before replanting.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Common Diseases</h4>
+                            <p>1. Red Rot: The cane develops reddened internal tissues with white cross-wise patches. Most devastating.</p>
+                            <p>2. Smut: A long, black whip-like structure emerges from the growing point.</p>
+                            <p>3. Grassy Shoot Disease: Profuse tillering with grassy, yellow leaves. Phytoplasma disease.</p>
+                            <p>4. Wilt: Yellowing and wilting of leaves.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Related Pesticides</h4>
+                            <p>Fungicides are largely preventive:</p>
+                            <p>- Hot water treatment of setts (52°C for 30 mins) is vital to control fungal and bacterial pathogens.</p>
+                            <p>- Red Rot: Carbendazim or Thiophanate Methyl for sett treatment.</p>
+                            <p>- Smut: Triadimefon or Mancozeb.</p>
+                            <p>There is no cure for viral/phytoplasma diseases like Grassy Shoot. Use disease-free seed.</p>
+                        </div>
+                    </div>
+
+                    <!-- Cotton Information -->
+                    <div id="cotton" class="crop-info">
+                        <div class="crop-header">
+                            <i class="fas fa-seedling crop-icon"></i>
+                            <h3>Cotton</h3>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Cultivation Process and Time</h4>
+                            <p>Duration: 180-200 days (6-7 months) for American Cotton.</p>
+                            <p>1. Land Preparation: Clean cultivation to remove weeds.</p>
+                            <p>2. Sowing: April-May with the onset of pre-monsoon rains. Sown in rows.</p>
+                            <p>3. Irrigation: Requires less frequent but heavy irrigation. Critical stage: Flowering and boll development.</p>
+                            <p>4. Fertilizer: Balanced NPK application.</p>
+                            <p>5. Harvesting: Picking is done in stages as bolls mature and burst open. Multiple pickings are required.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Lifespan</h4>
+                            <p>Annual plant (commercially cultivated). It is a perennial shrub by nature.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Common Diseases</h4>
+                            <p>1. Bacterial Blight: Angular leaf spots, blackening of veins, and boll rot.</p>
+                            <p>2. Fusarium Wilt: Yellowing, wilting, and drying of plants; internal vascular tissues turn black.</p>
+                            <p>3. Verticillium Wilt: Similar to Fusarium, but symptoms often appear on one side of the plant.</p>
+                            <p>4. Leaf Curl Virus: Curling and crinkling of leaves, stunted growth. transmitted by whiteflies.</p>
+                        </div>
+                        
+                        <div class="crop-details">
+                            <h4>Related Pesticides</h4>
+                            <p>Management is heavily reliant on prevention:</p>
+                            <p>- Bacterial Blight: Streptocycline + Copper Oxychloride.</p>
+                            <p>- Fungal Wilts: No effective chemical cure. Use resistant varieties, crop rotation, and soil solarization. Carbendazim can be used as a soil drench for some protection.</p>
+                            <p>- Leaf Curl Virus: No cure. Control the whitefly vector with insecticides like Acetamiprid, Imidacloprid, or Thiamethoxam.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Transform Your Farming with AI</h2>
+            <p>Try our AI-powered recommendation tool today.</p>
+            <a href="http://localhost:8502" class="btn btn-secondary">Get Crop recommendation</a>
+            <a href="http://localhost:8501" class="btn btn-secondary">Get Fertilizer Advice</a>
+        </div>
+    </section>
+    <!-- Footer -->
+    
+    <section class="footer" id="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+        </div>
+
+        <div class="box">
+          <h3>extra links</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i>ask questions</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>terms of use</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>privacy policy</a>
+        </div>
+
+        <div class="box">
+          <h3>Helpful Resources</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+        </div>
+
+        <div class="box">
+          <h3>Stay Connected</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+        </div>
+      </div>
+
+      <div class="credit">
+        © Copyright – All Rights Reserved
+        <a href="" target="_blank"><span>Team AgroAI</span> </a>
+      </div>
+    </section>
+
+    <!-- JavaScript for the page -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cropSelect = document.getElementById('cropSelect');
+            const cropInfos = document.querySelectorAll('.crop-info');
+            const defaultMessage = document.getElementById('defaultMessage');
+
+            // Handle crop selection change
+            cropSelect.addEventListener('change', function() {
+                const selectedCrop = this.value;
+                
+                // Hide all crop info sections and default message
+                defaultMessage.style.display = 'none';
+                cropInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show selected crop info
+                if (selectedCrop) {
+                    const selectedInfo = document.getElementById(selectedCrop);
+                    if (selectedInfo) {
+                        selectedInfo.classList.add('active');
+                    }
+                } else {
+                    defaultMessage.style.display = 'block';
+                }
+            });
+        });
+    </script>
+     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

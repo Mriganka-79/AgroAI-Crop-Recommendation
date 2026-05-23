@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - AgroAI – Smart Crop Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='services.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">AgroAI</a>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('services') }}" class="active">Services</a></li>
+                    <li><a href="{{ url_for('news') }}">News</a></li>
+                    <li><a href="{{ url_for('crop') }}" class="active">About Crop</a></li>
+                </ul>
+            </div>
+            <i class="fas fa-bars" id="openMenu"></i>
+        </div>
+    </nav>
+
+    <!-- Services Hero Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Our service turns your agricultural data into a strategic advantage. We help you predict the best crops for your specific soil and climate conditions, forecast yields accurately, and understand market dynamics to maximize your financial return. Grow smarter, not just harder</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="service-content">
+                    <h2>Crop Recommendation</h2>
+                    <p>Our core service uses advanced AI algorithms to analyze your soil parameters and environmental conditions to recommend the most suitable crops for your farm. By inputting details like Nitrogen, Phosphorus, Potassium levels, pH, rainfall, temperature, and humidity, you'll receive personalized crop suggestions that maximize your yield potential.</p>
+                    <!-- <a href="{{ url_for('recommendation') }}" class="btn btn-primary">Try Now</a> -->
+                    <a href="http://localhost:8502" class="btn btn-primary">Try Now</a>
+
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                </div>
+                <div class="service-content">
+                    <h2>Weather Updates</h2>
+                    <p>Stay ahead of changing weather conditions with our specialized agricultural weather forecasting. Our system provides timely updates on rainfall predictions, temperature fluctuations, and humidity levels that directly impact your farming decisions. Plan your planting, irrigation, and harvesting activities with confidence based on accurate weather data.</p>
+                    <a href="{{ url_for('weather') }}" class="btn btn-primary">Try Now</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="service-content">
+                    <h2>Fertilizer Advice</h2>
+                    <p>Optimize your soil nutrition with our AI-powered fertilizer recommendation system. Based on your soil composition and the specific needs of your chosen crops, we provide detailed guidance on fertilizer types, application rates, and timing. This precision approach helps reduce costs while maximizing crop health and yield.</p>
+                    <a href="http://localhost:8501" class="btn btn-primary">Try Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Central Government Initiatives</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <h2>Clean Plant Programme (CPP)</h2>
+                        <p>"Approved in August 2024, this initiative (₹1,765.67 crore) aims to enhance horticultural productivity by providing disease-free planting materials and climate-resilient crop varieties."</p>
+                    </div>
+                    <a href="https://ddnews.gov.in/en/government-unveils-major-policy-initiatives-to-boost-agriculture-sector/">Explore</a>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <h2>Digital Agriculture Mission</h2>
+                        <p>Launched in September 2024 with ₹2,817 crore, this mission develops digital public infrastructure (like AgriStack, Krishi-DSS, and crop surveys) to support farmers with accurate land and crop data, advisory services, and streamlined access to benefits.</p>
+                        <a href="https://ddnews.gov.in/en/government-unveils-major-policy-initiatives-to-boost-agriculture-sector/">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Optimize Your Farm</h2>
+            <p>Try our AI-powered crop recommendation tool today.</p>
+            <a href="#" class="btn btn-secondary">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer" id="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i>home</a>
+          <a href="#features"><i class="fas fa-chevron-right"></i>features</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+        </div>
+
+        <div class="box">
+          <h3>extra links</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i>ask questions</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>terms of use</a>
+          <a href="#"><i class="fas fa-chevron-right"></i>privacy policy</a>
+        </div>
+
+        <div class="box">
+          <h3>Helpful Resources</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+        </div>
+
+        <div class="box">
+          <h3>Stay Connected</h3>
+          <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
+          <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+        </div>
+      </div>
+
+      <div class="credit">
+        © Copyright – All Rights Reserved
+        <a href="" target="_blank"><span>Team AgroAI</span> </a>
+      </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/translate-api.js') }}"></script>
+</body>
+</html>
